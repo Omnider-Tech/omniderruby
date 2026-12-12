@@ -18,6 +18,7 @@ module Omnider
       @agents = nil
       @templates = nil
       @whatsapp_templates = nil
+      @campaigns = nil
     end
 
     def contacts
@@ -46,6 +47,10 @@ module Omnider
 
     def whatsapp_templates
       @whatsapp_templates ||= Resources::WhatsappTemplates.new(@http)
+    end
+
+    def campaigns
+      @campaigns ||= Resources::Campaigns.new(@http)
     end
   end
 end
