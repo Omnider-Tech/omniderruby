@@ -20,6 +20,7 @@ module Omnider
       @whatsapp_templates = nil
       @campaigns = nil
       @channels = nil
+      @appointments = nil
     end
 
     def contacts
@@ -56,6 +57,10 @@ module Omnider
 
     def channels
       @channels ||= Resources::Channels.new(@http)
+    end
+
+    def appointments
+      @appointments ||= Resources::Appointments.new(@http)
     end
   end
 end
