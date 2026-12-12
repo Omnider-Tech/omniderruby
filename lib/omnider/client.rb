@@ -23,6 +23,7 @@ module Omnider
       @appointments = nil
       @calls = nil
       @messages = nil
+      @emails = nil
     end
 
     def contacts
@@ -71,6 +72,10 @@ module Omnider
 
     def messages
       @messages ||= Resources::Messages.new(@http)
+    end
+
+    def emails
+      @emails ||= Resources::Emails.new(@http)
     end
   end
 end
