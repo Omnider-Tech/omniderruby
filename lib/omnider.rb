@@ -14,6 +14,8 @@ require_relative "omnider/resources/whatsapp_templates"
 require_relative "omnider/resources/campaigns"
 require_relative "omnider/resources/channels"
 require_relative "omnider/resources/appointments"
+require_relative "omnider/resources/calls"
+require_relative "omnider/resources/messages"
 require_relative "omnider/client"
 
 module Omnider

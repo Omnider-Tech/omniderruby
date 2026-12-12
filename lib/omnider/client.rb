@@ -21,6 +21,8 @@ module Omnider
       @campaigns = nil
       @channels = nil
       @appointments = nil
+      @calls = nil
+      @messages = nil
     end
 
     def contacts
@@ -61,6 +63,14 @@ module Omnider
 
     def appointments
       @appointments ||= Resources::Appointments.new(@http)
+    end
+
+    def calls
+      @calls ||= Resources::Calls.new(@http)
+    end
+
+    def messages
+      @messages ||= Resources::Messages.new(@http)
     end
   end
 end
