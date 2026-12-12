@@ -25,6 +25,10 @@ module Omnider
       request("post", path, body: body)
     end
 
+    def post_public(path, body = nil)
+      request("post", path, body: body, public: true)
+    end
+
     def put(path, body = nil)
       request("put", path, body: body)
     end
@@ -37,16 +41,16 @@ module Omnider
       request("delete", path, query: query)
     end
 
-    def request(method, path, query: {}, body: nil)
+    def request(method, path, query: {}, body: nil, public: false)
       uri = path.to_s.sub(%r{\A/}, "")
       qs = build_query(query)
       uri = qs.empty? ? uri : "#{uri}?#{qs}"
 
-      headers = {
-        "Accept" => "application/json",
-        "Authorization" => "Bearer #{@api_key}",
-        "X-API-Token" => @api_key
-      }
+      headers = { "Accept" => "application/json" }
+      unless public || @api_key.nil? || @api_key.empty?
+        headers["Authorization"] = "Bearer #{@api_key}"
+        headers["X-API-Token"] = @api_key
+      end
       headers["Content-Type"] = "application/json" unless body.nil?
 
       response = @connection.run_request(method.to_sym, uri, body.nil? ? nil : JSON.generate(body), headers)
