@@ -13,6 +13,11 @@ module Omnider
       @http = HttpClient.new(base_uri: @base_uri, api_key: @api_key, timeout: timeout, connection: connection)
       @contacts = nil
       @oauth = nil
+      @labels = nil
+      @departments = nil
+      @agents = nil
+      @templates = nil
+      @whatsapp_templates = nil
     end
 
     def contacts
@@ -21,6 +26,26 @@ module Omnider
 
     def oauth
       @oauth ||= Resources::OAuth.new(@http)
+    end
+
+    def labels
+      @labels ||= Resources::Labels.new(@http)
+    end
+
+    def departments
+      @departments ||= Resources::Departments.new(@http)
+    end
+
+    def agents
+      @agents ||= Resources::Agents.new(@http)
+    end
+
+    def templates
+      @templates ||= Resources::Templates.new(@http)
+    end
+
+    def whatsapp_templates
+      @whatsapp_templates ||= Resources::WhatsappTemplates.new(@http)
     end
   end
 end

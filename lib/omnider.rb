@@ -6,6 +6,11 @@ require_relative "omnider/errors"
 require_relative "omnider/http"
 require_relative "omnider/resources/contacts"
 require_relative "omnider/resources/oauth"
+require_relative "omnider/resources/labels"
+require_relative "omnider/resources/departments"
+require_relative "omnider/resources/agents"
+require_relative "omnider/resources/templates"
+require_relative "omnider/resources/whatsapp_templates"
 require_relative "omnider/client"
 
 module Omnider
