@@ -1,0 +1,15 @@
+*.gem
+.bundle/
+vendor/bundle/
+Gemfile.lock
+.idea/
+.vscode/
+.DS_Store
+
+# Local secrets — never commit
+.env
+.env.local
+.env.*.local
+*.pem
+*.p12
+credentials.json
